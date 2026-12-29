@@ -21,11 +21,16 @@ jobs:
           echo 'a0213e9a2bb7e3c869a0c9bbb423859e3ccc21fb143c47a29a9cf74508ce6827  /tmp/keyflow.tar.gz' | sha256sum -c -
           mkdir -p /tmp/keyflow-build
           tar -xzf /tmp/keyflow.tar.gz -C /tmp/keyflow-build
-          echo '0d2a49a9ba45f7e145704334ab3bf8c0af875510355b204c74ae5bde94de0188  keyflow-ui-3.tar.gz' | sha256sum -c -
-          tar -xzf keyflow-ui-3.tar.gz -C /tmp/keyflow-build
+          echo '2e6ef75410fcbc3efa3de21556b087dfb825e6a74b202780e61eda176618f44a  keyflow-voices-4.tar.gz' | sha256sum -c -
+          tar -xzf keyflow-voices-4.tar.gz -C /tmp/keyflow-build
+          echo 'a6b8c40be0c9b756657b15c0f73f7a41685bdad6678c14abd56aecb7cbd1096b  keyflow-ui-4.tar.gz' | sha256sum -c -
+          tar -xzf keyflow-ui-4.tar.gz -C /tmp/keyflow-build
           test -f /tmp/keyflow-build/dist/index.html
           test -f /tmp/keyflow-build/dist/app.js
           test -f /tmp/keyflow-build/dist/speech/cn-05
+          test -f /tmp/keyflow-build/dist/voice-female.json
+          test -f /tmp/keyflow-build/dist/voice-male.json
+          test -f /tmp/keyflow-build/dist/neural-voice.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/keyflow-build/dist
