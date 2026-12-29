@@ -21,16 +21,18 @@ jobs:
           echo 'a0213e9a2bb7e3c869a0c9bbb423859e3ccc21fb143c47a29a9cf74508ce6827  /tmp/keyflow.tar.gz' | sha256sum -c -
           mkdir -p /tmp/keyflow-build
           tar -xzf /tmp/keyflow.tar.gz -C /tmp/keyflow-build
-          echo '2e6ef75410fcbc3efa3de21556b087dfb825e6a74b202780e61eda176618f44a  keyflow-voices-4.tar.gz' | sha256sum -c -
-          tar -xzf keyflow-voices-4.tar.gz -C /tmp/keyflow-build
-          echo 'a6b8c40be0c9b756657b15c0f73f7a41685bdad6678c14abd56aecb7cbd1096b  keyflow-ui-4.tar.gz' | sha256sum -c -
-          tar -xzf keyflow-ui-4.tar.gz -C /tmp/keyflow-build
+          echo '6f899ee2ed9566a38c86727beefa1b44fb7b6290970f867dd12681e409382745  keyflow-voices-5.tar.gz' | sha256sum -c -
+          tar -xzf keyflow-voices-5.tar.gz -C /tmp/keyflow-build
+          echo 'eaabf6e108aecccfc7392f397edb21df8c63b0974b3f5133841e2e959ac35739  keyflow-ui-5.tar.gz' | sha256sum -c -
+          tar -xzf keyflow-ui-5.tar.gz -C /tmp/keyflow-build
           test -f /tmp/keyflow-build/dist/index.html
           test -f /tmp/keyflow-build/dist/app.js
           test -f /tmp/keyflow-build/dist/speech/cn-05
           test -f /tmp/keyflow-build/dist/voice-female.json
           test -f /tmp/keyflow-build/dist/voice-male.json
-          test -f /tmp/keyflow-build/dist/neural-voice.js
+          test ! -f /tmp/keyflow-build/dist/neural-voice.js
+          test ! -f /tmp/keyflow-build/dist/voice-worker.js
+          python3 -c 'import json; from pathlib import Path; p=Path("/tmp/keyflow-build/dist"); f=json.loads((p/"voice-female.json").read_text()); m=json.loads((p/"voice-male.json").read_text()); assert set(f)==set(m) and all(k in f for k in ("去了","我想去","喝了","吃了"))'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/keyflow-build/dist
