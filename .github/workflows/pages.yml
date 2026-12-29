@@ -23,8 +23,8 @@ jobs:
           tar -xzf /tmp/keyflow.tar.gz -C /tmp/keyflow-build
           echo '6f899ee2ed9566a38c86727beefa1b44fb7b6290970f867dd12681e409382745  keyflow-voices-5.tar.gz' | sha256sum -c -
           tar -xzf keyflow-voices-5.tar.gz -C /tmp/keyflow-build
-          echo 'b2d56ab06d13319fb0a31195a5f73d800b6011d6e56441ec3b2c4c74e2d440a3  keyflow-ui-6.tar.gz' | sha256sum -c -
-          tar -xzf keyflow-ui-6.tar.gz -C /tmp/keyflow-build
+          echo 'c352d0e7a2a4e2fb7df6cc56648a9ffb05036e9017c6ebd06d1781b525476e7f  keyflow-ui-7.tar.gz' | sha256sum -c -
+          tar -xzf keyflow-ui-7.tar.gz -C /tmp/keyflow-build
           test -f /tmp/keyflow-build/dist/index.html
           test -f /tmp/keyflow-build/dist/app.js
           test -f /tmp/keyflow-build/dist/art/avatar-male.webp
