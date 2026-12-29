@@ -21,6 +21,8 @@ jobs:
           echo 'a0213e9a2bb7e3c869a0c9bbb423859e3ccc21fb143c47a29a9cf74508ce6827  /tmp/keyflow.tar.gz' | sha256sum -c -
           mkdir -p /tmp/keyflow-build
           tar -xzf /tmp/keyflow.tar.gz -C /tmp/keyflow-build
+          echo '0d2a49a9ba45f7e145704334ab3bf8c0af875510355b204c74ae5bde94de0188  keyflow-ui-3.tar.gz' | sha256sum -c -
+          tar -xzf keyflow-ui-3.tar.gz -C /tmp/keyflow-build
           test -f /tmp/keyflow-build/dist/index.html
           test -f /tmp/keyflow-build/dist/app.js
           test -f /tmp/keyflow-build/dist/speech/cn-05
