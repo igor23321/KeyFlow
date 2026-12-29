@@ -1,0 +1,42 @@
+name: Publish KeyFlow
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: keyflow-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore and verify static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat keyflow-part-{00,01,02,03,04,05,06} > /tmp/keyflow.tar.gz
+          echo 'a0213e9a2bb7e3c869a0c9bbb423859e3ccc21fb143c47a29a9cf74508ce6827  /tmp/keyflow.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/keyflow-build
+          tar -xzf /tmp/keyflow.tar.gz -C /tmp/keyflow-build
+          test -f /tmp/keyflow-build/dist/index.html
+          test -f /tmp/keyflow-build/dist/app.js
+          test -f /tmp/keyflow-build/dist/speech/cn-05
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/keyflow-build/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
