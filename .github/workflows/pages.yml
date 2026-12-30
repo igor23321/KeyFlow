@@ -31,15 +31,17 @@ jobs:
           tar -xzf keyflow-ui-10.tar.gz -C /tmp/keyflow-build
           echo '16c187760741ff6a8cc7034d466576c82525e9a6d5efac3ff0755c212f9e4571  keyflow-ui-11.tar.gz' | sha256sum -c -
           tar -xzf keyflow-ui-11.tar.gz -C /tmp/keyflow-build
+          echo '493243e310a7e30bbe1e97207def8fddb222fbd04ee9448cc57031523a28f826  keyflow-ui-14.tar.gz' | sha256sum -c -
+          tar -xzf keyflow-ui-14.tar.gz -C /tmp/keyflow-build
           cd /tmp/keyflow-build
           python3 tools/fetch_zipformer_assets.py
-          echo 'c238cd12d340a315c1c3335b5cd52f6f68605cab8d393b830fbf9085eedaecca  dist/app.js' | sha256sum -c -
-          echo 'e4dce51d81fea0ab48a846d06a340701dff2461ba66930c287c8e83241c72d1d  dist/sw.js' | sha256sum -c -
+          echo '71bdb65d6eaea64d92f0bc17ba7db6005800639fd82cff81ef311f93a28e7801  dist/app.js' | sha256sum -c -
+          echo '0e831eede9c21cdfd5f5930e0a80cea4a6a1a04562024de8d9d84ad9bc3a4629  dist/sw.js' | sha256sum -c -
           echo 'fddfd9ab893895ff20e5975400f870babfc5e3ce1549ac49bfcfa8972bec675c  dist/speech/zip-v1/manifest.json' | sha256sum -c -
           echo '0ebe74bddca81375dd219277ac0473c48a31d7f5e39b9a0f79e9a14cc213fc52  dist/speech/zip-v1/worker.js' | sha256sum -c -
-          echo '69c11280ef5af89bd810f4963edbddd89c04eb420c91874440a5ef222fe51e5e  dist/style.css' | sha256sum -c -
+          echo '56441ccdac66b0c06b157ec4ff40fb3f19c85df1da74e4d05d0dfb766f0c70e5  dist/style.css' | sha256sum -c -
           echo 'b992bfe329266a0b8de925b8448781d3408a20717d92b4e101fb623e0d6d4fb3  dist/lexicon-credits.txt' | sha256sum -c -
-          node --test tests/asr-upgrade.test.mjs tests/metadata.test.mjs tests/home.test.mjs tests/backup.test.mjs
+          node --test tests/asr-upgrade.test.mjs tests/metadata.test.mjs tests/home.test.mjs tests/backup.test.mjs tests/motion.test.mjs
           test -f dist/index.html
           test -f dist/art/avatar-male.webp
           node --check dist/app.js
