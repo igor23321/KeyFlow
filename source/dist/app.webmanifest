@@ -1,0 +1,32 @@
+{
+  "name": "KeyFlow — Китайский на слух",
+  "short_name": "KeyFlow",
+  "description": "Китайская речь, словарь и карточки для повторения",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eff4f9",
+  "theme_color": "#eff4f9",
+  "icons": [
+    {
+      "src": "art/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "art/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "art/maskable.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "version": "kf-zip-0615-ms1",
+  "files": {
+    "wasm": {
+      "size": 12902411,
+      "sha256": "83da757192c71c26dfcba61ecc7254273def60628d914fb617afc0e97424ac28",
+      "parts": [
+        {
+          "name": "wasm-00.bin",
+          "size": 7000000,
+          "sha256": "f9db47c886484a934c4312aeef1db2a780e77b7efb5b4f36cab3823975782c8e"
+        },
+        {
+          "name": "wasm-01.bin",
+          "size": 5902411,
+          "sha256": "2ba1a85239f8bf7f66436e28f5e79d173371e6fc36e73cd2fa2e931654c1268f"
+        }
+      ]
+    },
+    "encoder": {
+      "size": 71083163,
+      "sha256": "e56efb02f33c6b050dacace54d262ffe40487fc18b4e8139a5c5a52baa12d8a9",
+      "parts": [
+        {
+          "name": "encoder-00.bin",
+          "size": 7000000,
+          "sha256": "5b0d9d56b51f98158dabb4ca1b8560a41b773a3cb28db2ae6cd04031c6081592"
+        },
+        {
+          "name": "encoder-01.bin",
+          "size": 7000000,
+          "sha256": "da34d8ba9ce5ae4c072ce9f898e70238f1bdfb415a02a4295df1e7ad27261431"
+        },
+        {
+          "name": "encoder-02.bin",
+          "size": 7000000,
+          "sha256": "f9bcae807299c057d2b8fccfb4007518793832887f2cd904187f241025c5a477"
+        },
+        {
+          "name": "encoder-03.bin",
+          "size": 7000000,
+          "sha256": "616b97bc39ffe0338ffba6d4173d9fb5fd9d78045cdd81b109ce2d366eefb23e"
+        },
+        {
+          "name": "encoder-04.bin",
+          "size": 7000000,
+          "sha256": "c362f57f158a9a13164c13c7246fbd6c25124f72cb9db87b493a0e37d92b2861"
+        },
+        {
+          "name": "encoder-05.bin",
+          "size": 7000000,
+          "sha256": "62af8c68594f569f13cc48b319ae8a2896ac07522eb2594087fec94055a4c338"
+        },
+        {
+          "name": "encoder-06.bin",
+          "size": 7000000,
+          "sha256": "063e46c17cdbadccea718948611f303785269634d7e4b98bf278da8149c021eb"
+        },
+        {
+          "name": "encoder-07.bin",
+          "size": 7000000,
+          "sha256": "7215ee2bfa6706b318714da754d61612d74369f8b8561d674452249b2dabf1f1"
+        },
+        {
+          "name": "encoder-08.bin",
+          "size": 7000000,
+          "sha256": "966d2e351994f699d9d2eb41469c8cc29202cedea2fe6472bfcdbfe1f4f16d02"
+        },
+        {
+          "name": "encoder-09.bin",
+          "size": 7000000,
+          "sha256": "bfd40f036473877ea862b7679436e73db3d7a6c16964929013fa462e15ed8d41"
+        },
+        {
+          "name": "encoder-10.bin",
+          "size": 1083163,
+          "sha256": "1a9a7de4266b5e6a8cdb722ba76df8c410f2b4b20b55ec28a34a83d6c0f2e835"
+        }
+      ]
+    },
+    "decoder": {
+      "size": 12408401,
+      "sha256": "3e666f0938879bb931dfb8216942270f8148a24ce23e8b555915e16d5139255a",
+      "parts": [
+        {
+          "name": "decoder-00.bin",
+          "size": 7000000,
+          "sha256": "ee4a48b24c13cd15bc3c5734363bef5aa1508f4fbaca79d593db6f3bc0586fbd"
+        },
+        {
+          "name": "decoder-01.bin",
+          "size": 5408401,
+          "sha256": "ce99f93bfb5be08e471706131b5e6a0ae9b0576cd1b8827368e64c3d64f54d28"
+        }
+      ]
+    },
+    "joiner": {
+      "size": 2858432,
+      "sha256": "e83d53ba61442128c165d001946ffebdb4580aa14d280e58899f006046f5593d",
+      "parts": [
+        {
+          "name": "joiner-00.bin",
+          "size": 2858432,
+          "sha256": "e83d53ba61442128c165d001946ffebdb4580aa14d280e58899f006046f5593d"
+        }
+      ]
+    },
+    "tokens": {
+      "size": 48697,
+      "sha256": "8b294db9045d6e5f94647f4c1eec1af4da143a75053c399611444b378ff966ac",
+      "parts": [
+        {
+          "name": "tokens-00.bin",
+          "size": 48697,
+          "sha256": "8b294db9045d6e5f94647f4c1eec1af4da143a75053c399611444b378ff966ac"
+        }
+      ]
+    }
+  }
+}

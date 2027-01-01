@@ -1,0 +1,18 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync as read,existsSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+const base='dist/speech/zip-v1/'
+test('all ASR binary shards are local, pinned and below 8 MB; same WenetSpeech encoder as benchmark',()=>{
+assert.ok(existsSync(base+'manifest.json'),'missing isolated Zipformer model manifest'); const m=JSON.parse(read(base+'manifest.json'));assert.equal(m.files.encoder.sha256,'e56efb02f33c6b050dacace54d262ffe40487fc18b4e8139a5c5a52baa12d8a9');
+for(const f of Object.values(m.files)){let total=0;const digest=createHash('sha256');for(const p of f.parts){assert.match(p.name,/^[a-z0-9.-]+$/);const b=read(base+p.name);total+=b.byteLength;assert.ok(b.byteLength<=8000000);assert.equal(b.byteLength,p.size);digest.update(b); assert.equal(createHash('sha256').update(b).digest('hex'),p.sha256)}assert.equal(f.size,total);assert.equal(digest.digest('hex'),f.sha256)}
+});
+test('selection defaults to existing Vosk, opts in to Zipformer without asking to load both',async()=>{assert.ok(existsSync('src/zip-asr.js'));const a=await import('../src/zip-asr.js');assert.equal(a.selectedEngine(null),'vosk');assert.equal(a.selectedEngine('zipformer'),'zipformer');assert.equal(a.selectedEngine('other'),'vosk')})
+test('draining the final stream feeds one second of synthetic zero samples without a real-time wait',async()=>{assert.ok(existsSync('dist/speech/zip-v1/stream.js'));const {finalizeStream}=await import('../dist/speech/zip-v1/stream.js');const ticks=[];const stream={acceptWaveform:(sr,x)=>ticks.push([sr,x.length,x.some(Boolean)]),inputFinished:()=>ticks.push('done')}; const rec={isReady:()=>false,getResult:()=>({text:'上海'})};assert.equal(finalizeStream(rec,stream),'上海');assert.deepEqual(ticks,[[16000,16000,false],'done'])});
+test('retry of partially recognized file stages a fresh decode; cancellation keeps prior and success replaces without duplicated words',async()=>{
+assert.ok(existsSync('src/asr-attempt.js'),'missing staged replay'); const {retryState,completeReplay}=await import('../src/asr-attempt.js');const old={id:'a',type:'file',phrases:['旧'],words:[{id:'one',zh:'火车站',num:1,marked:true,known:true}],duration:3};const saved=[old],before=JSON.stringify(saved); const s=retryState(old);assert.equal(s.id,old.id);assert.equal(s.words.length,0);assert.equal(s.phrases.length,0);s.words.push({id:'new',zh:'火车站',num:1});s.phrases.push('火车站');assert.equal(JSON.stringify(saved),before);completeReplay(saved,s);assert.equal(saved.length,1);assert.deepEqual(saved[0].words,[{id:'one',zh:'火车站',num:1,marked:true,known:true}]);const mic={...old,type:'mic'};assert.equal(retryState(mic),mic)
+})
+test('after an utterance endpoint, digital silence cannot create a new word; a very quiet next utterance opens the gate',async()=>{
+const mod=await import('../dist/speech/zip-v1/stream.js'); assert.equal(typeof mod.signalSinceEndpoint,'function'); const gate=mod.signalSinceEndpoint();assert.equal(gate.audible(),false);gate.observe(new Float32Array(1600));assert.equal(gate.audible(),false);gate.observe(Float32Array.of(0,0.0005,-0.0004));assert.equal(gate.audible(),true);gate.reset();gate.observe(new Float32Array(8*16000));assert.equal(gate.audible(),false);gate.observe(Float32Array.of(0.0001,-0.0001));assert.equal(gate.audible(),true)
+})
+test('new worker code uses the release-specific cache while large model shards survive a UI update',()=>{const sw=read('src/sw.js','utf8');assert.match(sw,/const zipCode=zip&&!path\.endsWith\('\.bin'\)/);assert.match(sw,/zipCode\?version:zip\?zipCache/);assert.match(read('build.mjs','utf8'),/speech\/zip-v1/)});

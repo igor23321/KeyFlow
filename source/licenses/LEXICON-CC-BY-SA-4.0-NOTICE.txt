@@ -1,0 +1,17 @@
+KeyFlow — словарные данные
+
+Китайско-русский словарь содержит материалы участников Русского Викисловаря.
+https://ru.wiktionary.org/
+История каждой статьи доступна по адресу https://ru.wiktionary.org/w/index.php?title=СЛОВО&action=history
+(для слова «护照» https://ru.wiktionary.org/w/index.php?title=护照&action=history).
+
+Источник: раздел «Китайский (Гуаньхуа)» проекта Kaikki.org, данные от 02.12.2026,
+извлечённые 18.12.2026 с помощью Wiktextract (Tatu Ylonen и соавторы).
+https://kaikki.org/ruwiktionary/Китайский%20%28Гуаньхуа%29/index.html
+
+Изменения KeyFlow: отбор и сокращение русских толкований, нормализация,
+добавление упрощённых вариантов написания с помощью OpenCC, ручные правки
+и дополнительные переводы общеупотребительных слов.
+Адаптированный набор src/lexicon.json распространяется по лицензии
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
